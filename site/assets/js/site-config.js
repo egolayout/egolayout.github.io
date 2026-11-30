@@ -7,7 +7,6 @@ window.SITE_CONFIG = {
   affiliations: null, // Example: ["1 · University Name"]
   publication: null,
   links: {
-    paper: null,
     code: "https://github.com/egolayout/EgoLayout",
     arxiv: null,
     dataset: "https://huggingface.co/datasets/yuew334/EgoLayout-Bench"

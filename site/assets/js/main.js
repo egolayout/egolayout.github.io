@@ -72,7 +72,9 @@
 
   const openers = new WeakMap();
   window.openFigure = (src, alt, original) => {
-    $("#figure-image").src = src; $("#figure-image").alt = alt; $("#figure-caption").textContent = alt;
+    const image = $("#figure-image");
+    image.src = src;
+    image.alt = alt;
     const link = $("#figure-original");
     link.href = original || src;
     link.textContent = link.pathname.endsWith(".pdf") ? "Open original PDF ↗" : "Open original image ↗";

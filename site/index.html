@@ -9,12 +9,12 @@
   <meta property="og:description" content="A human-understandable spatial representation evaluated in a user study and a benchmark of 1,584 scenes and 7,240 targets.">
   <meta property="og:type" content="website">
   <title>EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views</title>
-  <link rel="icon" href="assets/icons/egolayout-icon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script defer src="assets/js/site-config.js?v=4"></script>
+  <link rel="icon" href="assets/icons/egolayout-icon.svg?v=2" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <script defer src="assets/js/site-config.js?v=5"></script>
   <script defer src="assets/js/paper-data.js"></script>
   <script defer src="assets/js/scenes-data.js"></script>
-  <script defer src="assets/js/main.js?v=5"></script>
+  <script defer src="assets/js/main.js?v=6"></script>
   <script defer src="assets/js/scene-explorer.bundle.js?v=3"></script>
 </head>
 <body>
@@ -34,7 +34,6 @@
       <p class="affiliations" id="affiliations">Anonymous Affiliations</p>
       <p class="publication" id="publication" hidden></p>
       <div class="publication-links" aria-label="Research resources">
-        <a data-resource="paper" role="link" aria-disabled="true"><img src="assets/icons/paper.svg" alt="" width="19" height="20">Paper</a>
         <a data-resource="code" role="link" aria-disabled="true"><img src="assets/icons/github.svg" alt="" width="20" height="20">Code</a>
         <a data-resource="arxiv" role="link" aria-disabled="true"><img src="assets/icons/arxiv.svg" alt="" width="20" height="20">arXiv</a>
         <a data-resource="dataset" role="link" aria-disabled="true"><img class="hf-icon" src="assets/icons/huggingface.svg" alt="" width="24" height="24">Dataset</a>
@@ -44,7 +43,7 @@
     <section class="teaser container">
       <figure>
         <button class="figure-button" data-zoom aria-label="Enlarge the research overview">
-          <img src="assets/figures/egolayout-overview.svg" width="1800" height="1014" alt="EgoLayout combines three egocentric views into an object-centric layout with 3D positions and headings. The figure also shows results from a user study comparing four scene representations." fetchpriority="high">
+          <img src="assets/figures/egolayout-overview.svg?v=2" width="1800" height="1014" alt="EgoLayout overview" fetchpriority="high">
         </button>
         <figcaption class="prose"><p>In embodied perception, how can spatial information distributed across egocentric observations be organized and presented to support accurate and efficient human understanding? To address this gap, we propose EgoLayout, a representation that encodes essential spatial information in a human-interpretable form. A controlled user study demonstrates that EgoLayout enables more accurate and faster scene reconstruction with lower mental demand, highlighting its effectiveness and efficiency in communicating spatial information.</p></figcaption>
       </figure>
@@ -62,13 +61,13 @@
       <div class="prose"><p>To put this representation into practice, we define a generation task with a verifiable output: inferring an EgoLayout from two or three egocentric RGB images of the same scene. The first image serves as the reference view. The output organizes all entities visible across the input views in a shared grid, with one entry per object instance. Multiple observations of the same object from different views are consolidated into a single entry.</p></div>
       <figure class="wide-figure">
         <button class="figure-button" data-zoom aria-label="Enlarge the EgoLayout generation task">
-          <img src="assets/figures/task-website.svg" width="1568" height="848" loading="lazy" alt="Annotated egocentric views of a meeting room are matched across views and encoded as object position, size, and heading codes in the View 1 reference frame.">
+          <img src="assets/figures/task-website.svg" width="1568" height="848" loading="lazy" alt="EgoLayout generation task">
         </button>
       </figure>
       <div class="prose"><p>For this representation to serve as an interface for intelligent systems, models must also be able to construct it from visual observations. We formulate EgoLayout generation as a task and construct EgoLayout-Bench, covering 1,584 scenes and 7,240 evaluation targets from ScanNet++ and Ego4D, to assess this capability.</p></div>
       <figure class="wide-figure">
         <button class="figure-button" data-zoom data-original="assets/figures/benchmark-statistics.pdf" aria-label="Enlarge EgoLayout-Bench construction and statistics">
-          <img src="assets/figures/benchmark-statistics.svg" width="1429" height="823" loading="lazy" alt="EgoLayout-Bench construction, distributions of scene and object categories, query selection, and an annotated multiview example.">
+          <img src="assets/figures/benchmark-statistics.svg" width="1429" height="823" loading="lazy" alt="EgoLayout-Bench construction and statistics">
         </button>
       </figure>
     </section>
@@ -317,6 +316,12 @@
     </section>
     -->
   </main>
-  <dialog id="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-heading"><span id="figure-caption">Figure preview</span><button data-close="figure-dialog" aria-label="Close image">Close ×</button></div><div class="dialog-scroll"><img id="figure-image" alt=""></div><a id="figure-original" target="_blank" rel="noopener">Open original</a></dialog>
+  <dialog id="figure-dialog" aria-label="Figure preview">
+    <div class="dialog-heading">
+      <button data-close="figure-dialog" aria-label="Close image">Close ×</button>
+    </div>
+    <div class="dialog-scroll"><img id="figure-image" alt=""></div>
+    <a id="figure-original" target="_blank" rel="noopener">Open original</a>
+  </dialog>
 </body>
 </html>
