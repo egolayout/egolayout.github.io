@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="EgoLayout presents egocentric observations as an object-centric scene layout, with a 16-participant user study and EgoLayout-Bench.">
+  <meta property="og:title" content="EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views">
+  <meta property="og:description" content="A human-understandable spatial representation evaluated in a user study and a benchmark of 1,584 scenes and 7,240 targets.">
+  <meta property="og:type" content="website">
+  <title>EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views</title>
+  <link rel="icon" href="assets/icons/paper.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script defer src="assets/js/site-config.js?v=3"></script>
+  <script defer src="assets/js/paper-data.js"></script>
+  <script defer src="assets/js/scenes-data.js"></script>
+  <script defer src="assets/js/main.js?v=4"></script>
+  <script defer src="assets/js/scene-explorer.bundle.js?v=3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="https://github.com/ywang334" target="_blank" rel="noopener" aria-label="ywang334 on GitHub"><img src="assets/icons/github.svg" width="22" height="22" alt=""></a>
+    <a href="#abstract">Abstract</a>
+    <a href="#examples">Examples</a>
+    <a href="#user-study">User Study</a>
+    <a href="#results">Bench Results</a>
+    <!-- <a href="#citation">BibTeX</a> -->
+  </nav>
+  <main id="main">
+    <header class="publication-header container" id="top">
+      <h1>EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views</h1>
+      <div class="authors" id="authors">Authors to be added</div>
+      <p class="affiliations" id="affiliations">Affiliations to be added</p>
+      <p class="publication" id="publication" hidden></p>
+      <div class="publication-links" aria-label="Research resources">
+        <a data-resource="paper" role="link" aria-disabled="true"><img src="assets/icons/paper.svg" alt="" width="19" height="20">Paper</a>
+        <a data-resource="code" role="link" aria-disabled="true"><img src="assets/icons/github.svg" alt="" width="20" height="20">Code</a>
+        <a data-resource="arxiv" role="link" aria-disabled="true"><img src="assets/icons/arxiv.svg" alt="" width="20" height="20">arXiv</a>
+        <a data-resource="dataset" role="link" aria-disabled="true"><img class="hf-icon" src="assets/icons/huggingface.svg" alt="" width="24" height="24">Dataset</a>
+      </div>
+      <p class="resource-note" id="resource-note">Publication details and resource links will be added.</p>
+    </header>
+
+    <section class="teaser container">
+      <figure>
+        <button class="figure-button" data-zoom aria-label="Enlarge the research overview">
+          <img src="assets/figures/egolayout-overview.svg" width="1800" height="1014" alt="EgoLayout combines three egocentric views into an object-centric layout with 3D positions and headings. The figure also shows results from a user study comparing four scene representations." fetchpriority="high">
+        </button>
+        <figcaption class="prose"><p>In embodied perception, how can spatial information distributed across egocentric observations be organized and presented to support accurate and efficient human understanding? To address this gap, we propose EgoLayout, a representation that encodes essential spatial information in a human-interpretable form. A controlled user study demonstrates that EgoLayout enables more accurate and faster scene reconstruction with lower mental demand, highlighting its effectiveness and efficiency in communicating spatial information.</p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section light-section" id="abstract">
+      <div class="container prose">
+        <h2>Abstract</h2>
+        <p>When a robot communicates its understanding of a scene to a person, both need a shared reference for where objects are and which way they face. Text descriptions and images can leave users to infer the overall arrangement, while detailed 3D reconstructions can require visual search to locate relevant objects. We present EgoLayout, a compact, object-centric representation that makes positions and headings explicit in a shared egocentric frame. It encodes object positions as integer coordinates on a 5 × 5 × 5 grid and represents horizontal headings using eight directions spaced 45° apart. In a within-participant study with 16 participants, users reconstructed scene layouts from EgoLayout, text descriptions, multiview images, or 3D Gaussian splatting. With EgoLayout, participants achieved 96.93% spatial relation accuracy, compared with 65.24%–71.68% across the three alternatives. They also reported lower mental demand than with text or images and completed the task faster than with text. To examine whether vision-language models can generate EgoLayout, we introduce EgoLayout-Bench, which evaluates spatial attribute recovery for 7,240 specified objects across 1,584 scenes from two or three egocentric images per scene. Evaluations of ten models show that recovering positions and headings remains challenging. The study demonstrates the value of making object positions and headings explicit for human spatial understanding and highlights the need for more reliable layout generation in embodied human–robot interaction.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="benchmark">
+      <h2>Task and Benchmark</h2>
+      <div class="prose"><p>To put this representation into practice, we define a generation task with a verifiable output: inferring an EgoLayout from two or three egocentric RGB images of the same scene. The first image serves as the reference view. The output organizes all entities visible across the input views in a shared grid, with one entry per object instance. Multiple observations of the same object from different views are consolidated into a single entry.</p></div>
+      <figure class="wide-figure">
+        <button class="figure-button" data-zoom aria-label="Enlarge the EgoLayout generation task">
+          <img src="assets/figures/task-website.svg" width="1568" height="848" loading="lazy" alt="Annotated egocentric views of a meeting room are matched across views and encoded as object position, size, and heading codes in the View 1 reference frame.">
+        </button>
+      </figure>
+      <div class="prose"><p>For this representation to serve as an interface for intelligent systems, models must also be able to construct it from visual observations. We formulate EgoLayout generation as a task and construct EgoLayout-Bench, covering 1,584 scenes and 7,240 evaluation targets from ScanNet++ and Ego4D, to assess this capability.</p></div>
+      <figure class="wide-figure">
+        <button class="figure-button" data-zoom data-original="assets/figures/benchmark-statistics.pdf" aria-label="Enlarge EgoLayout-Bench construction and statistics">
+          <img src="assets/figures/benchmark-statistics.svg" width="1429" height="823" loading="lazy" alt="EgoLayout-Bench construction, distributions of scene and object categories, query selection, and an annotated multiview example.">
+        </button>
+      </figure>
+    </section>
+
+    <section class="section example-section" id="examples">
+      <div class="container wide-container">
+        <h2>EgoLayout-Bench Examples</h2>
+        <p class="section-intro">Explore the same scene through its images, description, and 3D layout.<br> Choose an object in the description or layout to highlight it across the views.</p>
+        <div class="scene-tabs" role="tablist" aria-label="Example scenes">
+          <button id="scene-tab-0" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene-index="0">Living room</button>
+          <button id="scene-tab-1" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene-index="1">Meeting room</button>
+          <button id="scene-tab-2" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene-index="2">Bedroom</button>
+        </div>
+        <div id="scene-panel" role="tabpanel" aria-labelledby="scene-tab-0" aria-busy="true">
+          <div id="scene-error" role="alert" hidden></div>
+          <div class="scene-layout">
+            <section class="scene-evidence" aria-labelledby="views-title">
+              <div class="panel-heading"><h3 id="views-title">Multi-view images</h3><span id="view-status">View 1 / 3</span></div>
+              <div id="photo-frame">
+                <div id="photo-wrap"><img id="scene-photo" alt="Living room, first view" decoding="async"><div id="image-box" hidden><span></span></div></div>
+                <button class="photo-expand" id="zoom-scene-photo" aria-label="Enlarge current scene image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
+              </div>
+              <div id="scene-view-tabs" class="view-thumbnails" aria-label="Choose an observation"></div>
+              <h3 class="description-title">Scene description</h3>
+              <p id="scene-description"></p>
+            </section>
+            <section class="scene-geometry" aria-labelledby="layout-title">
+              <div class="panel-heading"><h3 id="layout-title">3D structured layout</h3><div class="geometry-modes" aria-label="Geometry representation"><button data-mode="obb" aria-pressed="true">OBB</button><button data-mode="aabb" aria-pressed="false">AABB</button><button data-mode="codes" aria-pressed="false">Discrete</button></div></div>
+              <div id="scene-viewport" aria-label="Interactive 3D object layout. Drag to rotate, scroll to zoom.">
+                <div id="scene-labels"></div>
+                <div id="canvas-error" role="status" hidden></div>
+                <div class="camera-tools"><button id="scene-fit">Reset</button><button id="scene-top">Top view</button><button id="scene-camera">View 1</button></div>
+                <span class="axis-legend"><b>X</b> right · <b>Y</b> up · <b>Z</b> forward</span>
+              </div>
+              <div class="viewer-hint"><span>Drag to rotate · Scroll to zoom</span><span id="geometry-unit">Oriented boxes · meters</span></div>
+              <div class="object-heading"><h3>Objects</h3><button id="clear-object">Clear selection</button></div>
+              <div id="scene-objects" class="object-list" aria-label="Scene objects"></div>
+              <div class="object-inspector" aria-live="polite"><h4 id="object-title">Select an object to inspect its spatial attributes.</h4><dl id="object-properties"></dl><p id="object-presence"></p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="user-study">
+      <h2>User Study</h2>
+      <div class="prose"><p>To investigate the effectiveness of EgoLayout as a representation, we designed a 16-participant within-participant user study. Friedman tests revealed significant condition effects across all four spatial-reconstruction measures (all Holm-adjusted <var>p</var>&lt;0.05; Kendall's <var>W</var>=0.389–0.713), with Holm-corrected pairwise comparisons confirming that EgoLayout significantly outperforms all alternative conditions. Subjective assessments further showed that EgoLayout leads to significantly lower mental demand and greater ease of understanding than Images and Text, and receives the most favorable overall preference ranking. These findings demonstrate that explicit object-centric three-dimensional representations provide effective positional and directional references for accurate scene reconstruction while reducing users' cognitive effort.</p></div>
+      <figure class="study-results">
+        <figcaption id="study-table-caption">Descriptive results and omnibus statistics for all twelve user-study measures (<var>N</var> = 16).</figcaption>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable user study results">
+          <table class="study-table" aria-labelledby="study-table-caption" aria-describedby="study-table-note">
+            <colgroup span="1"></colgroup>
+            <colgroup span="4"></colgroup>
+            <colgroup span="4"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Measure</th>
+                <th scope="colgroup" colspan="4">Mean ± between-participant SD</th>
+                <th scope="colgroup" colspan="4">Friedman omnibus test (<var>df</var> = 3)</th>
+              </tr>
+              <tr>
+                <th scope="col">Images</th>
+                <th scope="col">Text</th>
+                <th scope="col">3D Layout</th>
+                <th scope="col">3D GS</th>
+                <th scope="col"><var>Q</var></th>
+                <th scope="col"><var>p</var><sub>perm</sub></th>
+                <th scope="col"><var>p</var><sub>H</sub></th>
+                <th scope="col"><var>W</var></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="study-group"><th scope="rowgroup" colspan="9">Spatial reconstruction</th></tr>
+              <tr>
+                <th scope="row">Relation accuracy (%) ↑</th>
+                <td>71.68 ± 9.36</td>
+                <td>65.24 ± 8.68</td>
+                <td><strong>96.93 ± 6.15</strong></td>
+                <td>69.64 ± 12.51</td>
+                <td>31.125</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.648</td>
+              </tr>
+              <tr>
+                <th scope="row">Position accuracy (%) ↑</th>
+                <td>46.35 ± 11.00</td>
+                <td>39.41 ± 7.19</td>
+                <td><strong>91.84 ± 11.22</strong></td>
+                <td>47.22 ± 11.79</td>
+                <td>34.212</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.713</td>
+              </tr>
+              <tr>
+                <th scope="row">Position MAE (code levels) ↓</th>
+                <td>0.63 ± 0.17</td>
+                <td>0.79 ± 0.15</td>
+                <td><strong>0.10 ± 0.14</strong></td>
+                <td>0.69 ± 0.19</td>
+                <td>32.032</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.667</td>
+              </tr>
+              <tr>
+                <th scope="row">Heading error (°) ↓</th>
+                <td>13.36 ± 8.71</td>
+                <td>24.84 ± 22.56</td>
+                <td><strong>1.76 ± 5.71</strong></td>
+                <td>15.82 ± 14.31</td>
+                <td>18.685</td>
+                <td>9.50 × 10<sup>−5</sup></td>
+                <td><strong>2.85 × 10<sup>−4</sup></strong></td>
+                <td>0.389</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="study-group"><th scope="rowgroup" colspan="9">Efficiency and interaction</th></tr>
+              <tr>
+                <th scope="row">Timed duration (s) ↓</th>
+                <td>110.57 ± 49.53</td>
+                <td>147.70 ± 46.27</td>
+                <td><strong>88.81 ± 31.57</strong></td>
+                <td>110.38 ± 53.17</td>
+                <td>24.900</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.519</td>
+              </tr>
+              <tr>
+                <th scope="row">Adjustments per target</th>
+                <td>5.95 ± 0.97</td>
+                <td>5.76 ± 0.82</td>
+                <td>6.65 ± 1.15</td>
+                <td>6.01 ± 1.16</td>
+                <td>10.500</td>
+                <td>0.0121</td>
+                <td><strong>0.0242</strong></td>
+                <td>0.219</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="study-group"><th scope="rowgroup" colspan="9">Subjective experience and preference</th></tr>
+              <tr>
+                <th scope="row">Mental demand (0–10) ↓</th>
+                <td>5.50 ± 1.59</td>
+                <td>7.69 ± 1.35</td>
+                <td><strong>3.25 ± 1.81</strong></td>
+                <td>4.38 ± 1.93</td>
+                <td>32.267</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.672</td>
+              </tr>
+              <tr>
+                <th scope="row">Ease of understanding (1–5) ↑</th>
+                <td>3.38 ± 0.72</td>
+                <td>2.19 ± 0.91</td>
+                <td><strong>4.62 ± 0.62</strong></td>
+                <td>3.81 ± 1.11</td>
+                <td>33.565</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.699</td>
+              </tr>
+              <tr>
+                <th scope="row">Temporal demand (0–10) ↓</th>
+                <td>3.56 ± 1.31</td>
+                <td>5.62 ± 2.13</td>
+                <td><strong>2.31 ± 1.66</strong></td>
+                <td>3.56 ± 1.90</td>
+                <td>24.800</td>
+                <td>1.00 × 10<sup>−5</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.517</td>
+              </tr>
+              <tr>
+                <th scope="row">Self-rated performance (0–10) ↑</th>
+                <td>6.31 ± 1.08</td>
+                <td>4.62 ± 2.13</td>
+                <td><strong>7.50 ± 2.31</strong></td>
+                <td>6.69 ± 1.54</td>
+                <td>20.114</td>
+                <td>3.00 × 10<sup>−5</sup></td>
+                <td><strong>1.20 × 10<sup>−4</sup></strong></td>
+                <td>0.419</td>
+              </tr>
+              <tr>
+                <th scope="row">Physical demand (0–10) ↓</th>
+                <td>4.88 ± 1.96</td>
+                <td>5.31 ± 1.70</td>
+                <td><strong>4.12 ± 2.19</strong></td>
+                <td>4.69 ± 2.30</td>
+                <td>6.395</td>
+                <td>0.0931</td>
+                <td>0.0931</td>
+                <td>0.133</td>
+              </tr>
+              <tr>
+                <th scope="row">Final preference rank (1–4) ↓</th>
+                <td>2.44 ± 0.81</td>
+                <td>3.88 ± 0.50</td>
+                <td><strong>1.44 ± 0.73</strong></td>
+                <td>2.25 ± 0.77</td>
+                <td>29.625</td>
+                <td>5.00 × 10<sup>−6</sup></td>
+                <td><strong>6.00 × 10<sup>−5</sup></strong></td>
+                <td>0.617</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="study-table-note" id="study-table-note">Arrows indicate the favorable direction of condition means in the left-hand columns. Bold condition values indicate the best mean where a favorable direction is defined, while bold <var>p</var><sub>H</sub> values indicate statistical significance after Holm correction (<var>p</var><sub>H</sub>&lt;0.05).</p>
+      </figure>
+    </section>
+
+    <section class="section container" id="results">
+      <h2>Bench Results</h2>
+      <div class="prose"><p>Evaluations of ten VLMs reveal substantial room for improvement, particularly in recovering object positions and headings. Spatially enhanced models also do not consistently outperform general-purpose models. These findings identify a gap between the utility of explicit spatial layouts for human understanding and current models’ ability to generate their underlying spatial information reliably.</p></div>
+      <div class="results-toolbar"><label for="model-filter">Model family <select id="model-filter"><option value="all">All models</option><option value="General-purpose">General-purpose</option><option value="Spatially Enhanced">Spatially enhanced</option><option value="Proprietary">Proprietary</option></select></label></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sortable model results">
+        <table id="results-table"><thead><tr>
+          <th scope="col">Model</th><th scope="col">Family</th>
+          <th scope="col" aria-sort="none"><button data-sort="match">Match <span aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="none"><button data-sort="visibility">Visibility <span aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="none"><button data-sort="identity">Cross-view ID <span aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="descending"><button data-sort="position">Position <span aria-hidden="true">↓</span></button></th>
+          <th scope="col" aria-sort="none"><button data-sort="size">Size <span aria-hidden="true">↕</span></button></th>
+          <th scope="col" aria-sort="none"><button data-sort="heading">Heading <span aria-hidden="true">↕</span></button></th>
+        </tr></thead><tbody id="results-body"></tbody></table>
+      </div>
+      <p id="result-count" class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <!--
+    <section class="section light-section" id="citation">
+      <div class="container prose"><h2>BibTeX</h2><p id="citation-note">Placeholder citation. Author and publication details will be added with the paper release.</p><div class="citation-box"><button id="copy-citation">Copy BibTeX</button><pre id="bibtex" tabindex="0">% PLACEHOLDER — replace before citing.
+@misc{embodied_spatial_layout,
+  title  = {EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views},
+  author = {AUTHOR LIST TO BE ADDED},
+  year   = {YEAR TO BE ADDED},
+  note   = {Publication details pending}
+}</pre></div><p id="copy-status" role="status" class="sr-only"></p></div>
+    </section>
+    -->
+  </main>
+  <dialog id="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-heading"><span id="figure-caption">Figure preview</span><button data-close="figure-dialog" aria-label="Close image">Close ×</button></div><div class="dialog-scroll"><img id="figure-image" alt=""></div><a id="figure-original" target="_blank" rel="noopener">Open original</a></dialog>
+</body>
+</html>

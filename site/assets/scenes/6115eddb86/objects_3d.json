@@ -1,0 +1,906 @@
+{
+  "scene_id": "6115eddb86",
+  "source": "scannetpp",
+  "units": "m",
+  "coordinate_system": "first_person",
+  "coordinate_frame": {
+    "transform": "ScanNet++ aligned mesh -> gravity-aligned iPhone View 1",
+    "camera_pose_source": "multiview_images/selection.json aligned OpenCV c2w",
+    "source_pose_assumption": null,
+    "anchor_frame_index": 0,
+    "basis_rows_source": [
+      [
+        0.9084668099126533,
+        0.41795700172042466,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        -0.41795700172042466,
+        0.9084668099126533,
+        0.0
+      ]
+    ],
+    "visibility": {
+      "method": "projected_3d_bbox_proxy_zbuffer",
+      "render_max_dimension": 320,
+      "minimum_visible_fraction": 0.1,
+      "depth_tolerance_m": 0.08,
+      "attached_box_gap_m": 0.05,
+      "limitation": "object-object occlusion only; structural occluders are unavailable"
+    },
+    "origin_policy": "median center of objects visible in all views; fallback >=2; fallback union",
+    "origin_before_centering": [
+      2.8876018670403054,
+      0.9547972530126572,
+      2.491795524135166
+    ],
+    "axes": {
+      "x": "View 1 right",
+      "y": "opposite gravity",
+      "z": "View 1 horizontal forward"
+    }
+  },
+  "source_mesh_to_first_person": [
+    [
+      0.9084668099126533,
+      0.41795700172042466,
+      -0.0,
+      -2.8876018670403054
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.9547972530126572
+    ],
+    [
+      -0.41795700172042466,
+      0.9084668099126533,
+      0.0,
+      -2.491795524135166
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "annotation_review": {
+    "description_status": "user_accepted",
+    "geometry_status": "assistant_reviewed",
+    "eligible_for_experiment": true,
+    "scope": "official segmented vertex geometry recomputed; semantic front visually reviewed; not independently measured complete physical dimensions",
+    "source_dataset_modified": false
+  },
+  "objects": [
+    {
+      "object_id": 51,
+      "track_id": 51,
+      "query_id": "o1",
+      "annotation_id": 51,
+      "label": "bed",
+      "display_name": "bed beside the maroon armchair",
+      "center_3d": [
+        0.6860735218683391,
+        -0.25780975818634033,
+        -0.981516740122532
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -0.6102092094646583,
+            -0.7107889801263809,
+            -2.324463443955865
+          ],
+          "max": [
+            1.9823562532013366,
+            0.19516946375370026,
+            0.36142996371080116
+          ],
+          "center": [
+            0.6860735218683391,
+            -0.25780975818634033,
+            -0.981516740122532
+          ],
+          "size": [
+            2.592565462665995,
+            0.9059584438800812,
+            2.6858934076666663
+          ],
+          "num_points_used": 76414
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            0.771486340957194,
+            -0.25780975818634033,
+            -0.9795552109111514
+          ],
+          "size": [
+            2.09037438867523,
+            0.9059584438800812,
+            2.1448345621667504
+          ],
+          "axes": [
+            [
+              0.4077173637655652,
+              0.0,
+              -0.9131081815886098
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9131081815886098,
+              0.0,
+              0.4077173637655652
+            ]
+          ],
+          "corners": [
+            [
+              1.3245783668745759,
+              -0.7107889801263809,
+              -2.371167336052421
+            ],
+            [
+              -0.6338876199939077,
+              -0.7107889801263809,
+              -1.496681042652523
+            ],
+            [
+              1.3245783668745759,
+              0.19516946375370026,
+              -2.371167336052421
+            ],
+            [
+              -0.6338876199939077,
+              0.19516946375370026,
+              -1.496681042652523
+            ],
+            [
+              2.1768603019082957,
+              -0.7107889801263809,
+              -0.46242937916977966
+            ],
+            [
+              0.2183943150398121,
+              -0.7107889801263809,
+              0.41205691423011803
+            ],
+            [
+              2.1768603019082957,
+              0.19516946375370026,
+              -0.46242937916977966
+            ],
+            [
+              0.2183943150398121,
+              0.19516946375370026,
+              0.41205691423011803
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 76414
+        }
+      },
+      "orientation_3d": {
+        "available": true,
+        "forward": [
+          -0.4077173637655653,
+          -0.0,
+          -0.91310818158861
+        ],
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "A-",
+        "evidence": "Bed front is from the headboard and pillows toward the foot.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": null
+      },
+      "observed_in": [
+        1,
+        2,
+        3
+      ],
+      "num_points_used": 76414,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    },
+    {
+      "object_id": 20,
+      "track_id": 20,
+      "query_id": "o2",
+      "annotation_id": 20,
+      "label": "sofa",
+      "display_name": "maroon armchair",
+      "center_3d": [
+        -0.9835229812063745,
+        -0.2632020115852356,
+        -0.1625453381179638
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -1.430652543183556,
+            -0.6022819429636002,
+            -0.5787843883028883
+          ],
+          "max": [
+            -0.536393419229193,
+            0.07587791979312897,
+            0.2536937120669607
+          ],
+          "center": [
+            -0.9835229812063745,
+            -0.2632020115852356,
+            -0.1625453381179638
+          ],
+          "size": [
+            0.8942591239543629,
+            0.6781598627567291,
+            0.8324781003698489
+          ],
+          "num_points_used": 10211
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            -0.9913808364966759,
+            -0.2632020115852356,
+            -0.15548650110119921
+          ],
+          "size": [
+            0.6476558896721025,
+            0.6781598627567291,
+            0.7572694903981799
+          ],
+          "axes": [
+            [
+              0.34561005397116146,
+              0.0,
+              -0.9383782236358913
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9383782236358913,
+              0.0,
+              0.34561005397116146
+            ]
+          ],
+          "corners": [
+            [
+              -0.7479964303820834,
+              -0.6022819429636002,
+              -0.5902195674637288
+            ],
+            [
+              -1.4586016295955841,
+              -0.6022819429636002,
+              -0.32849961801649996
+            ],
+            [
+              -0.7479964303820834,
+              0.07587791979312897,
+              -0.5902195674637288
+            ],
+            [
+              -1.4586016295955841,
+              0.07587791979312897,
+              -0.32849961801649996
+            ],
+            [
+              -0.5241600433977676,
+              -0.6022819429636002,
+              0.01752661581410153
+            ],
+            [
+              -1.2347652426112683,
+              -0.6022819429636002,
+              0.2792465652613304
+            ],
+            [
+              -0.5241600433977676,
+              0.07587791979312897,
+              0.01752661581410153
+            ],
+            [
+              -1.2347652426112683,
+              0.07587791979312897,
+              0.2792465652613304
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 10211
+        }
+      },
+      "orientation_3d": {
+        "available": true,
+        "forward": [
+          0.9383782236358913,
+          -0.0,
+          -0.34561005397116146
+        ],
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "B-",
+        "evidence": "Armchair seat opens away from its back cushion.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": null
+      },
+      "observed_in": [
+        1,
+        2,
+        3
+      ],
+      "num_points_used": 10211,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    },
+    {
+      "object_id": 78,
+      "track_id": 78,
+      "query_id": "o3",
+      "annotation_id": 78,
+      "label": "bedside_table",
+      "display_name": "small round bedside table",
+      "center_3d": [
+        0.025212186338162024,
+        -0.49883435666561127,
+        0.302513261490462
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -0.22182511162491325,
+            -0.8168307989835739,
+            0.06223080117005342
+          ],
+          "max": [
+            0.2722494843012373,
+            -0.18083791434764862,
+            0.5427957218108705
+          ],
+          "center": [
+            0.025212186338162024,
+            -0.49883435666561127,
+            0.302513261490462
+          ],
+          "size": [
+            0.49407459592615055,
+            0.6359928846359253,
+            0.48056492064081713
+          ],
+          "num_points_used": 8006
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            0.010019577082876898,
+            -0.49883435666561127,
+            0.30481917993525165
+          ],
+          "size": [
+            0.47391403875985755,
+            0.6359928846359253,
+            0.4789176810676852
+          ],
+          "axes": [
+            [
+              0.9459261257879562,
+              0.0,
+              -0.32438212736183186
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.32438212736183186,
+              0.0,
+              0.9459261257879562
+            ]
+          ],
+          "corners": [
+            [
+              -0.13644809012947526,
+              -0.8168307989835739,
+              0.0014441845836177802
+            ],
+            [
+              -0.2918004263454063,
+              -0.8168307989835739,
+              0.45446493120732523
+            ],
+            [
+              -0.13644809012947526,
+              -0.18083791434764862,
+              0.0014441845836177802
+            ],
+            [
+              -0.2918004263454063,
+              -0.18083791434764862,
+              0.45446493120732523
+            ],
+            [
+              0.31183958051116006,
+              -0.8168307989835739,
+              0.15517342866317804
+            ],
+            [
+              0.15648724429522906,
+              -0.8168307989835739,
+              0.6081941752868856
+            ],
+            [
+              0.31183958051116006,
+              -0.18083791434764862,
+              0.15517342866317804
+            ],
+            [
+              0.15648724429522906,
+              -0.18083791434764862,
+              0.6081941752868856
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 8006
+        }
+      },
+      "orientation_3d": {
+        "available": false,
+        "forward": null,
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "N",
+        "evidence": "Round bedside table has no front.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": "no_unique_intrinsic_horizontal_front"
+      },
+      "observed_in": [
+        1,
+        2,
+        3
+      ],
+      "num_points_used": 8006,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    },
+    {
+      "object_id": 50,
+      "track_id": 50,
+      "query_id": "o4",
+      "annotation_id": 50,
+      "label": "standing_lamp",
+      "display_name": "tall cylindrical floor lamp",
+      "center_3d": [
+        -0.5457946822939965,
+        0.13154193758964539,
+        0.6397367829825222
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -0.6573023422122963,
+            -0.5901569873094559,
+            0.5538877505702637
+          ],
+          "max": [
+            -0.4342870223756967,
+            0.8532408624887466,
+            0.7255858153947807
+          ],
+          "center": [
+            -0.5457946822939965,
+            0.13154193758964539,
+            0.6397367829825222
+          ],
+          "size": [
+            0.2230153198365996,
+            1.4433978497982025,
+            0.171698064824517
+          ],
+          "num_points_used": 4654
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            -0.5319076530871671,
+            0.13154193758964539,
+            0.6245004859858386
+          ],
+          "size": [
+            0.22597279014944016,
+            1.4433978497982025,
+            0.14361786043636693
+          ],
+          "axes": [
+            [
+              0.9514328528888818,
+              0.0,
+              -0.30785634059366623
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.30785634059366623,
+              0.0,
+              0.9514328528888818
+            ]
+          ],
+          "corners": [
+            [
+              -0.6172997868118225,
+              -0.5901569873094559,
+              0.5213955325208801
+            ],
+            [
+              -0.6615134557696543,
+              -0.5901569873094559,
+              0.65803828320165
+            ],
+            [
+              -0.6172997868118225,
+              0.8532408624887466,
+              0.5213955325208801
+            ],
+            [
+              -0.6615134557696543,
+              0.8532408624887466,
+              0.65803828320165
+            ],
+            [
+              -0.40230185040468003,
+              -0.5901569873094559,
+              0.5909626887700272
+            ],
+            [
+              -0.4465155193625118,
+              -0.5901569873094559,
+              0.7276054394507971
+            ],
+            [
+              -0.40230185040468003,
+              0.8532408624887466,
+              0.5909626887700272
+            ],
+            [
+              -0.4465155193625118,
+              0.8532408624887466,
+              0.7276054394507971
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 4654
+        }
+      },
+      "orientation_3d": {
+        "available": false,
+        "forward": null,
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "N",
+        "evidence": "Cylindrical floor light has no horizontal front.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": "no_unique_intrinsic_horizontal_front"
+      },
+      "observed_in": [
+        1,
+        2,
+        3
+      ],
+      "num_points_used": 4654,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    },
+    {
+      "object_id": 57,
+      "track_id": 57,
+      "query_id": "o5",
+      "annotation_id": 57,
+      "label": "bedside_lamp",
+      "display_name": "wall-mounted bedside lamp",
+      "center_3d": [
+        -0.02599958533928426,
+        0.4930320531129837,
+        0.3917486521688698
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -0.10250522109174565,
+            0.1392078548669815,
+            0.31599293220433244
+          ],
+          "max": [
+            0.05050605041317713,
+            0.8468562513589859,
+            0.4675043721334071
+          ],
+          "center": [
+            -0.02599958533928426,
+            0.4930320531129837,
+            0.3917486521688698
+          ],
+          "size": [
+            0.15301127150492277,
+            0.7076483964920044,
+            0.15151143992907468
+          ],
+          "num_points_used": 1838
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            -0.03212281318911423,
+            0.4930320531129837,
+            0.3804551614832383
+          ],
+          "size": [
+            0.1268981087399853,
+            0.7076483964920044,
+            0.14821249409148385
+          ],
+          "axes": [
+            [
+              0.41328477743863007,
+              0.0,
+              -0.9106018299660407
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.9106018299660407,
+              0.0,
+              0.41328477743863007
+            ]
+          ],
+          "corners": [
+            [
+              0.009135942668659906,
+              0.1392078548669815,
+              0.2920513526471966
+            ],
+            [
+              -0.12582662567487626,
+              0.1392078548669815,
+              0.3533053202814198
+            ],
+            [
+              0.009135942668659906,
+              0.8468562513589859,
+              0.2920513526471966
+            ],
+            [
+              -0.12582662567487626,
+              0.8468562513589859,
+              0.3533053202814198
+            ],
+            [
+              0.06158099929664781,
+              0.1392078548669815,
+              0.40760500268505684
+            ],
+            [
+              -0.07338156904688836,
+              0.1392078548669815,
+              0.46885897031928003
+            ],
+            [
+              0.06158099929664781,
+              0.8468562513589859,
+              0.40760500268505684
+            ],
+            [
+              -0.07338156904688836,
+              0.8468562513589859,
+              0.46885897031928003
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 1838
+        }
+      },
+      "orientation_3d": {
+        "available": false,
+        "forward": null,
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "N",
+        "evidence": "Diffuse cylindrical bedside shade has no unique horizontal front.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": "no_unique_intrinsic_horizontal_front"
+      },
+      "observed_in": [
+        1,
+        2
+      ],
+      "num_points_used": 1838,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    },
+    {
+      "object_id": 26,
+      "track_id": 26,
+      "query_id": "o6",
+      "annotation_id": 26,
+      "label": "curtain",
+      "display_name": "pale curtains to the left",
+      "center_3d": [
+        -1.6639576203168023,
+        0.6852743402123451,
+        -0.666192624819204
+      ],
+      "bbox_3d": {
+        "aabb": {
+          "type": "instance_vertices_in_test_first_person",
+          "min": [
+            -2.484009526948827,
+            -0.7150061726570129,
+            -2.3694671101803517
+          ],
+          "max": [
+            -0.8439057136847774,
+            2.085554853081703,
+            1.0370818605419436
+          ],
+          "center": [
+            -1.6639576203168023,
+            0.6852743402123451,
+            -0.666192624819204
+          ],
+          "size": [
+            1.6401038132640497,
+            2.800561025738716,
+            3.4065489707222953
+          ],
+          "num_points_used": 437601
+        },
+        "obb": {
+          "type": "gravity_aligned_minimum_area_rectangle",
+          "center": [
+            -1.6243625595294369,
+            0.6852743402123451,
+            -0.6937642087832965
+          ],
+          "size": [
+            3.6656012431715985,
+            2.800561025738716,
+            0.3871366758416803
+          ],
+          "axes": [
+            [
+              0.3818100110510463,
+              0.0,
+              -0.924240831959506
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.924240831959506,
+              0.0,
+              0.3818100110510463
+            ]
+          ],
+          "corners": [
+            [
+              -2.1452404234304994,
+              -0.7150061726570129,
+              -2.461619709334344
+            ],
+            [
+              -2.5030479467924516,
+              -0.7150061726570129,
+              -2.313807050852967
+            ],
+            [
+              -2.1452404234304994,
+              2.085554853081703,
+              -2.461619709334344
+            ],
+            [
+              -2.5030479467924516,
+              2.085554853081703,
+              -2.313807050852967
+            ],
+            [
+              -0.7456771722664223,
+              -0.7150061726570129,
+              0.9262786332863737
+            ],
+            [
+              -1.1034846956283744,
+              -0.7150061726570129,
+              1.0740912917677512
+            ],
+            [
+              -0.7456771722664223,
+              2.085554853081703,
+              0.9262786332863737
+            ],
+            [
+              -1.1034846956283744,
+              2.085554853081703,
+              1.0740912917677512
+            ]
+          ],
+          "axes_convention": "columns map box-local x/y/z into test first_person; not semantic front",
+          "num_points_used": 437601
+        }
+      },
+      "orientation_3d": {
+        "available": false,
+        "forward": null,
+        "coordinate_system": "first_person",
+        "method": "assistant_visual_review_with_segmented_mesh_axes",
+        "review_code": "N",
+        "evidence": "Curtains have no intrinsic front.",
+        "confidence": null,
+        "angular_accuracy": "not measured; approximate horizontal box-axis direction",
+        "reason": "no_unique_intrinsic_horizontal_front"
+      },
+      "observed_in": [
+        1,
+        2,
+        3
+      ],
+      "num_points_used": 437601,
+      "geometry_quality": {
+        "status": "no_specific_issue_observed",
+        "note": "No specific identity/extent issue found in the image review; completeness is not guaranteed.",
+        "extent_scope": "observed segmented scan surfaces; hidden geometry is not completed",
+        "eligible_for_experiment": true
+      }
+    }
+  ]
+}
