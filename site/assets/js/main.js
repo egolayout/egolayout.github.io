@@ -22,18 +22,13 @@
     publication.textContent = config.publication;
     publication.hidden = false;
   }
-  let missingLinks = false;
   $$("[data-resource]").forEach(link => {
     const configuredUrl = config.links?.[link.dataset.resource];
     const url = configuredUrl && validUrl(configuredUrl);
-    if (!url) {
-      missingLinks = true;
-      return;
-    }
+    if (!url) return;
     link.href = url; link.target = "_blank"; link.rel = "noopener";
     link.removeAttribute("aria-disabled");
   });
-  $("#resource-note").hidden = !missingLinks;
   if (config.citation && $("#citation")) {
     $("#bibtex").textContent = config.citation;
     $("#citation-note").textContent = "Please cite this work using the following BibTeX entry.";
