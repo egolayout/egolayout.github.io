@@ -71,10 +71,15 @@
   renderResults();
 
   const openers = new WeakMap();
-  window.openFigure = (src, alt, original) => {
+  window.openFigure = (src, alt, original, caption = "") => {
     const image = $("#figure-image");
     image.src = src;
     image.alt = alt;
+    const figureCaption = $("#figure-caption");
+    if (figureCaption) {
+      figureCaption.textContent = caption;
+      figureCaption.hidden = !caption;
+    }
     const link = $("#figure-original");
     link.href = original || src;
     link.textContent = link.pathname.endsWith(".pdf") ? "Open original PDF ↗" : "Open original image ↗";
@@ -86,6 +91,11 @@
   $$("[data-zoom]").forEach(button => button.addEventListener("click", () => {
     const image = button.querySelector("img");
     window.openFigure(image.src, image.alt, button.dataset.original || image.src.replace(/\.webp$/, ".pdf"));
+  }));
+  $$("a[data-preview]").forEach(link => link.addEventListener("click", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    window.openFigure(link.dataset.preview, link.textContent, link.href, link.dataset.caption);
   }));
   $$("[data-close]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.close).close()));
   $$("dialog").forEach(dialog => {
