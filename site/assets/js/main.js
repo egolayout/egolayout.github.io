@@ -7,16 +7,30 @@
     try { const url = new URL(value, location.href); return ["https:", "http:"].includes(url.protocol) ? url.href : null; }
     catch { return null; }
   };
+  const superscript = value => {
+    const element = document.createElement("sup");
+    element.textContent = value;
+    return element;
+  };
   if (config.authors?.length) {
-    $("#authors").replaceChildren(...config.authors.map(author => {
-      const element = document.createElement(author.url && validUrl(author.url) ? "a" : "span");
+    $("#authors").replaceChildren(...config.authors.flatMap((author, index) => {
+      const url = author.url && validUrl(author.url);
+      const element = document.createElement(url ? "a" : "span");
       element.textContent = author.name;
-      if (element.tagName === "A") { element.href = validUrl(author.url); element.target = "_blank"; element.rel = "noopener"; }
-      if (author.affiliation) { const sup = document.createElement("sup"); sup.textContent = author.affiliation; element.append(sup); }
-      return element;
+      if (url) { element.href = url; element.target = "_blank"; element.rel = "noopener"; }
+      if (author.affiliation) element.append(superscript(author.affiliation));
+      if (author.corresponding) element.append(superscript("*"));
+      return index ? [", ", element] : [element];
+    }));
+    $("#author-notes").hidden = !config.authors.some(author => author.corresponding);
+  }
+  if (config.affiliations?.length) {
+    $("#affiliations").replaceChildren(...config.affiliations.flatMap((affiliation, index) => {
+      if (typeof affiliation === "string") return index ? [" · ", affiliation] : [affiliation];
+      const content = [superscript(affiliation.number), " ", affiliation.name];
+      return index ? [document.createElement("br"), ...content] : content;
     }));
   }
-  if (config.affiliations?.length) $("#affiliations").textContent = config.affiliations.join(" · ");
   if (config.publication) {
     const publication = $("#publication");
     publication.textContent = config.publication;
