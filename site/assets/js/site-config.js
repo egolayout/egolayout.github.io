@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
   publication: null,
   links: {
     code: "https://github.com/egolayout/EgoLayout",
-    arxiv: null,
+    arxiv: "https://arxiv.org/abs/2612.08858",
     dataset: "https://huggingface.co/datasets/yuew334/EgoLayout-Bench"
   },
   citation: null
