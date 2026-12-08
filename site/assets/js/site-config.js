@@ -16,5 +16,13 @@ window.SITE_CONFIG = {
     arxiv: "https://arxiv.org/abs/2612.08858",
     dataset: "https://huggingface.co/datasets/yuew334/EgoLayout-Bench"
   },
-  citation: null
+  citation: `@misc{wang2026egolayoutstructuredhumanunderstandablescene,
+  title = {EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views},
+  author = {Yue Wang and Yu Zhao and Meishan Zhang and Guohong Fu and Min Zhang},
+  year = {2026},
+  eprint = {2612.08858},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.08858},
+}`
 };

@@ -45,7 +45,6 @@
   });
   if (config.citation && $("#citation")) {
     $("#bibtex").textContent = config.citation;
-    $("#citation-note").textContent = "Please cite this work using the following BibTeX entry.";
   }
 
   const rows = window.PAPER_RESULTS || [];
